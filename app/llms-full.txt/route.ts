@@ -1,4 +1,5 @@
-import { compareLlms, docsLlms } from '@/lib/source';
+import { allCompareMarkdown } from '@/lib/compare/markdown';
+import { docsLlms } from '@/lib/source';
 import { POSITIONING } from '@/lib/plans';
 import { siteUrl } from '@/lib/site';
 
@@ -11,12 +12,13 @@ const keyPages = [
   ['/agencies', 'Agencies'],
   ['/integrations', 'Integrations'],
   ['/security', 'Security'],
+  ['/tools/sav-viewer', 'Free .sav viewer'],
   ['/demo', 'Demo'],
   ['/changelog', 'Changelog'],
 ] as const;
 
 export async function GET() {
-  const [docsFull, compareFull] = await Promise.all([docsLlms.full(), compareLlms.full()]);
+  const docsFull = await docsLlms.full();
 
   const keySection = keyPages
     .map(
@@ -37,7 +39,7 @@ ${keySection}
 
 ## Compare
 
-${compareFull}
+${allCompareMarkdown()}
 
 ## Docs
 

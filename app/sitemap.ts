@@ -1,4 +1,5 @@
-import { getChangelogEntries, source, compareSource } from '@/lib/source';
+import { allSlugs } from '@/lib/compare/registry';
+import { getChangelogEntries, source } from '@/lib/source';
 import { siteUrl } from '@/lib/site';
 import { frontmatterDate, gitLastModified } from '@/lib/last-modified';
 import { MetadataRoute } from 'next';
@@ -22,6 +23,7 @@ function entry(
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestChangelog = getChangelogEntries()[0]?.date;
   const changelogDate = frontmatterDate(latestChangelog);
+  const compareModified = gitLastModified('content/compare', 'lib/compare');
 
   const marketing: Entry[] = [
     entry('/', gitLastModified('app/page.tsx', 'components/paper/landing.tsx'), 1, 'weekly'),
@@ -44,6 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       'monthly'
     ),
     entry('/security', gitLastModified('app/security/page.tsx'), 0.7, 'monthly'),
+    entry(
+      '/tools/sav-viewer',
+      gitLastModified('app/tools/sav-viewer/page.tsx', 'components/tools/sav-viewer.tsx'),
+      0.7,
+      'monthly'
+    ),
     entry('/demo', gitLastModified('app/demo/page.tsx'), 0.8, 'monthly'),
     entry(
       '/pricing',
@@ -56,17 +64,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/terms', gitLastModified('app/terms/page.tsx', 'lib/legal.ts'), 0.3, 'yearly'),
   ];
 
-  const comparePages = compareSource
-    .getPages()
-    .map(page =>
-      entry(
-        page.url,
-        frontmatterDate((page.data as { date?: string }).date) ??
-          gitLastModified(`content/compare/${page.path}`),
-        page.url === '/compare' ? 0.8 : 0.7,
-        'monthly'
-      )
-    );
+  const comparePages: Entry[] = [
+    entry('/compare', compareModified, 0.8, 'monthly'),
+    ...allSlugs().flatMap(slug => [
+      entry(`/compare/${slug}`, compareModified, 0.7, 'monthly'),
+      entry(`/alternatives/${slug}`, compareModified, 0.7, 'monthly'),
+    ]),
+  ];
 
   const docsPages = source
     .getPages()

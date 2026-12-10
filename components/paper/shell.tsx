@@ -77,6 +77,7 @@ const footerColumns: { title: string; links: { label: string; href: string }[] }
       { label: 'Agent', href: '/product' },
       { label: 'Plugins', href: '/product' },
       { label: 'Pricing', href: '/pricing' },
+      { label: 'Free tools', href: '/tools/sav-viewer' },
     ],
   },
   {
@@ -90,20 +91,22 @@ const footerColumns: { title: string; links: { label: string; href: string }[] }
     ],
   },
   {
-    title: 'Integrations',
+    title: 'Compare',
     links: [
-      { label: 'Prolific', href: '/integrations' },
-      { label: 'Qualtrics', href: '/integrations' },
-      { label: 'SPSS .sav', href: '/integrations' },
-      { label: 'Excel & PowerPoint', href: '/integrations' },
+      { label: 'Displayr', href: '/compare/displayr' },
+      { label: 'Q', href: '/compare/q-research-software' },
+      { label: 'SPSS', href: '/compare/spss' },
+      { label: 'KrossIQ', href: '/compare/krossiq' },
+      { label: 'FlexTabs', href: '/compare/flextabs' },
+      { label: 'All comparisons', href: '/compare' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'Switching from SPSS', href: '/compare/spss' },
-      { label: 'Compare', href: '/compare' },
       { label: 'Docs', href: '/docs' },
+      { label: 'Security', href: '/security' },
+      { label: 'Integrations', href: '/integrations' },
       { label: 'Privacy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
     ],

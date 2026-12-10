@@ -58,3 +58,35 @@ export function captureLandingCtaSafe(location: string, label: string): void {
     // A failed analytics call must not block the click.
   }
 }
+
+/**
+ * Free .sav viewer events. Props are counts and buckets only. Never pass file names, variable
+ * names, labels or data.
+ */
+function captureSavViewer(event: string, properties?: Record<string, string | number>): void {
+  if (readCookieConsent() !== 'accepted') return;
+  try {
+    posthog.capture(event, properties);
+  } catch {
+    // A failed analytics call must not block the tool.
+  }
+}
+
+export function captureSavViewerLoaded(props: {
+  variables: number;
+  rows: number;
+  size_bucket: string;
+}): void {
+  captureSavViewer('sav_viewer_loaded', props);
+}
+
+export function captureSavViewerDownload(props: {
+  format: 'csv' | 'xlsx';
+  answers: 'labels' | 'codes';
+}): void {
+  captureSavViewer('sav_viewer_download', props);
+}
+
+export function captureSavViewerOpenInTensr(): void {
+  captureSavViewer('sav_viewer_open_in_tensr');
+}

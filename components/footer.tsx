@@ -84,7 +84,6 @@ const ctaByPath: Record<string, FooterCta> = {
     beforeItalic: 'Ship with ',
     italic: 'confidence',
   },
-  '/download': defaultCta,
 };
 
 const legalLinks = [

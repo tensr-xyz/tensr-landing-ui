@@ -1,4 +1,5 @@
-import { compareSource, docsLlms } from '@/lib/source';
+import { allCompetitors, COMPARE_INDEX } from '@/lib/compare/registry';
+import { docsLlms } from '@/lib/source';
 import { POSITIONING } from '@/lib/plans';
 import { siteUrl } from '@/lib/site';
 
@@ -6,7 +7,14 @@ export const revalidate = false;
 
 export async function GET() {
   const docsIndex = await docsLlms.index();
-  const comparePages = compareSource.getPages();
+
+  const compareLinks = [
+    `- [${COMPARE_INDEX.title}](${siteUrl}/compare): ${COMPARE_INDEX.description}`,
+    ...allCompetitors().flatMap(competitor => [
+      `- [${competitor.title}](${siteUrl}/compare/${competitor.slug}): ${competitor.description}`,
+      `- [${competitor.alternatives.title}](${siteUrl}/alternatives/${competitor.slug}): ${competitor.alternatives.description}`,
+    ]),
+  ].join('\n');
 
   const header = `# Tensr
 
@@ -19,12 +27,10 @@ ${POSITIONING} Tensr is for market research agencies, DP/tabs teams, and indepen
 - [Agencies](${siteUrl}/agencies): Tracker waves, concept tests and agency tab books
 - [Integrations](${siteUrl}/integrations): .sav, Stata, Excel/CSV, Triple-S, Parquet, PowerPoint
 - [Security](${siteUrl}/security): Encryption, no training on customer data, private mode
+- [Free .sav viewer](${siteUrl}/tools/sav-viewer): Open SPSS .sav and .zsav in the browser, download Excel or CSV
 - [Changelog](${siteUrl}/changelog): What shipped, newest first
-- [Compare](${siteUrl}/compare): Index of competitor comparisons
-${comparePages
-  .filter(p => p.url !== '/compare')
-  .map(p => `- [${p.data.title}](${siteUrl}${p.url}): ${p.data.description ?? ''}`.trimEnd())
-  .join('\n')}
+- [Compare](${siteUrl}/compare): Best crosstab and banner table software ranking
+${compareLinks}
 - [Docs](${siteUrl}/docs): Product and analysis documentation
 - [Full text](${siteUrl}/llms-full.txt): All docs plus key pages as plain markdown
 
@@ -32,7 +38,6 @@ ${comparePages
 
 `;
 
-  // docsLlms.index() already starts with "# Docs" — keep that body after our header.
   const docsBody = docsIndex.replace(/^#\s+.+\n/, '');
 
   return new Response(`${header}${docsBody}`, {
