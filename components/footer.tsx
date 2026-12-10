@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AppCtaLink } from '@/components/app-cta-link';
+import { CookieSettingsLink } from '@/components/cookie-settings-link';
 
 const askQuery = encodeURIComponent('What does Tensr (the startup) do?');
 
@@ -87,14 +88,9 @@ const ctaByPath: Record<string, FooterCta> = {
 };
 
 const legalLinks = [
-  {
-    href: 'https://tensr-1.gitbook.io/tensr/legal-policies/privacy-policy',
-    label: 'Privacy Policy',
-  },
-  {
-    href: 'https://tensr-1.gitbook.io/tensr/legal-policies/terms-of-service',
-    label: 'Terms of Service',
-  },
+  { href: '/privacy', label: 'Privacy Policy' },
+  { href: '/terms', label: 'Terms of Service' },
+  { href: '/compare', label: 'Compare' },
 ];
 
 export const Footer = () => {
@@ -171,12 +167,11 @@ export const Footer = () => {
         <div className="flex flex-col items-start justify-between gap-3 border-t border-border-default py-5 text-xs text-text-muted sm:flex-row sm:items-center">
           <p>Copyright © {new Date().getFullYear()} Tensr, Inc.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <CookieSettingsLink />
             {legalLinks.map(link => (
               <Link
                 key={link.label}
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="transition-colors hover:text-text-primary"
               >
                 {link.label}

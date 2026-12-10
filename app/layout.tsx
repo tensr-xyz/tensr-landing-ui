@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import { Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
+import { CookieBanner } from '@/components/cookie-banner';
 import { SiteChrome } from '@/components/site-chrome';
 import { ThemeProvider } from '@/components/theme-provider';
 import { RootProvider } from 'fumadocs-ui/provider/next';
+import { POSITIONING } from '@/lib/plans';
+import { JsonLd, siteGraph } from '@/lib/structured-data';
 
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
@@ -20,29 +23,13 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Tensr',
-  applicationCategory: 'StatisticalAnalysisApplication',
-  operatingSystem: 'Web',
-  offers: {
-    '@type': 'Offer',
-    category: 'Statistical Analysis Software',
-  },
-  description:
-    'Modern statistical analysis platform for researchers and data scientists. Cloud-native architecture with powerful tools for research and collaboration.',
-  url: 'https://www.tensr.xyz',
-};
-
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.tensr.xyz'),
   title: {
     template: '%s | Tensr',
-    default: 'Tensr | Statistical Analysis Platform',
+    default: 'Every number, traced to the people behind it · Tensr',
   },
-  description:
-    'Modern statistical analysis platform built for researchers and data scientists. Fast, intuitive, and collaborative with cloud-native architecture.',
+  description: POSITIONING,
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -52,29 +39,6 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
     shortcut: '/favicon.ico',
-  },
-  keywords: [
-    'tensr',
-    'statistical analysis',
-    'data analysis',
-    'research software',
-    'Displayr alternative',
-    'statistics platform',
-    'research statistics',
-    'data science',
-    'cloud statistics',
-    'academic research',
-    'statistical computing',
-    'structural equation modeling',
-    'SEM',
-    'data visualization',
-    'research collaboration',
-    'quantitative research',
-    'statistical methods',
-    'data analytics platform',
-  ],
-  alternates: {
-    canonical: 'https://www.tensr.xyz',
   },
   robots: {
     index: true,
@@ -90,9 +54,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://www.tensr.xyz',
-    title: 'Tensr | Statistical Analysis Platform',
-    description:
-      'Modern statistical analysis platform with cloud-native architecture, powerful research tools, and collaborative features for data scientists and researchers.',
+    title: 'Every number, traced to the people behind it · Tensr',
+    description: POSITIONING,
     siteName: 'Tensr',
     locale: 'en_US',
   },
@@ -100,11 +63,10 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@TensrXYZ',
     creator: '@TensrXYZ',
-    title: 'Tensr | Statistical Analysis Platform',
-    description:
-      'Modern statistical analysis platform with cloud-native architecture and powerful research tools for data scientists.',
+    title: 'Every number, traced to the people behind it · Tensr',
+    description: POSITIONING,
   },
-  category: 'Statistical Analysis Software',
+  category: 'Survey Analysis Software',
   manifest: '/manifest.json',
   other: {
     'msapplication-TileColor': '#26251e',
@@ -123,10 +85,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <JsonLd data={siteGraph()} />
       </head>
       <body className="antialiased bg-page text-text-primary font-sans">
         <ThemeProvider
@@ -137,6 +96,7 @@ export default function RootLayout({
         >
           <RootProvider theme={{ enabled: false, hotKey: false }}>
             <SiteChrome>{children}</SiteChrome>
+            <CookieBanner />
           </RootProvider>
         </ThemeProvider>
         <Analytics />

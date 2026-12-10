@@ -7,6 +7,10 @@ import { usePathname } from 'next/navigation';
 const bareChrome = (pathname: string) =>
   pathname === '/docs' ||
   pathname.startsWith('/docs/') ||
+  pathname === '/compare' ||
+  pathname.startsWith('/compare/') ||
+  pathname === '/privacy' ||
+  pathname === '/terms' ||
   pathname === '/' ||
   pathname === '/product' ||
   pathname === '/integrations' ||

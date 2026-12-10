@@ -4,11 +4,13 @@ description: Choice-based conjoint. Part-worths from MNL or individual utilities
 category: Survey techniques
 ---
 
+Choice-based conjoint estimates part-worths for attribute levels from profile choices, then predicts shares for configurations you specify. Use it for product design trade-offs; use [MaxDiff](/docs/analyses/maxdiff) when you only need a ranked list of items.
+
 ## When to use it
 
 Use conjoint when each person chose one profile from a set, and each profile is a combination of attributes and levels. The result is a part-worth for each level, and a share for a profile you specify. Best-worst on a list of items, without attributes, is [MaxDiff](/docs/analyses/maxdiff).
 
-## Running it in Tensr
+## How to run it in Tensr
 
 <Steps>
 <Step>Analyze → Choice modelling → Conjoint. In chat: “Run conjoint on the choice column.”</Step>

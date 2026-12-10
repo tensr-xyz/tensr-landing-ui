@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import posthog from 'posthog-js';
 import type { ComponentProps, MouseEvent } from 'react';
+import { captureLandingCtaSafe } from '@/lib/posthog-client';
 
 type AppCtaLinkProps = ComponentProps<typeof Link> & {
   location: string;
@@ -10,11 +10,7 @@ type AppCtaLinkProps = ComponentProps<typeof Link> & {
 };
 
 export function captureLandingCta(location: string, label: string): void {
-  try {
-    posthog.capture('landing_cta_clicked', { location, label });
-  } catch {
-    // A failed analytics call must not block the click.
-  }
+  captureLandingCtaSafe(location, label);
 }
 
 export function AppCtaLink({ location, label, onClick, ...props }: AppCtaLinkProps) {

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { CookieSettingsLink } from '@/components/cookie-settings-link';
 import { MobileMenu } from '@/components/paper/mobile-menu';
 import './paper.css';
 
@@ -100,16 +101,11 @@ const footerColumns: { title: string; links: { label: string; href: string }[] }
   {
     title: 'Company',
     links: [
-      { label: 'Switching from SPSS', href: '/product' },
+      { label: 'Switching from SPSS', href: '/compare/spss' },
+      { label: 'Compare', href: '/compare' },
       { label: 'Docs', href: '/docs' },
-      {
-        label: 'Privacy',
-        href: 'https://tensr-1.gitbook.io/tensr/legal-policies/privacy-policy',
-      },
-      {
-        label: 'Terms',
-        href: 'https://tensr-1.gitbook.io/tensr/legal-policies/terms-of-service',
-      },
+      { label: 'Privacy', href: '/privacy' },
+      { label: 'Terms', href: '/terms' },
     ],
   },
 ];
@@ -146,9 +142,18 @@ export function PaperFooter() {
       </div>
       <div className="flex flex-wrap justify-between gap-4 border-t border-[#14473A] pt-4 text-[14px] leading-4.5 text-[#3D6A5E]">
         <p>© 2026 Tensr</p>
-        <div className="flex gap-6">
-          <span>LinkedIn</span>
-          <span>X</span>
+        <div className="flex flex-wrap gap-6">
+          <CookieSettingsLink />
+          <Link
+            href="https://www.linkedin.com/company/tensr-xyz"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </Link>
+          <Link href="https://x.com/TensrXYZ" target="_blank" rel="noopener noreferrer">
+            X
+          </Link>
           <Link href="/demo">Book a demo</Link>
         </div>
       </div>

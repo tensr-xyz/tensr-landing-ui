@@ -4,11 +4,13 @@ description: Best-worst scores from counts or a logit, rescaled 0 to 100.
 category: Survey techniques
 ---
 
+MaxDiff (best-worst scaling) scores how often each item wins when respondents pick the best and worst from a set. Use it to rank features, claims or brands; use [conjoint](/docs/analyses/conjoint) when profiles combine attributes and levels.
+
 ## When to use it
 
 Use MaxDiff when each person saw a set of items and picked the best and the worst. The score is how often an item wins, or a logit of those choices, rescaled from 0 to 100. A full choice-based conjoint, with attributes and levels, is [conjoint](/docs/analyses/conjoint).
 
-## Running it in Tensr
+## How to run it in Tensr
 
 <Steps>
 <Step>Analyze → Survey techniques → MaxDiff (counting / MNL). In chat: “Run MaxDiff on best and worst.”</Step>

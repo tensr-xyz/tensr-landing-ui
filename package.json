@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "check:links": "node scripts/check-docs-links.mjs",
     "check:changelog-cors": "node scripts/check-changelog-cors.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "test": "node --experimental-strip-types --test lib/link-scanner.test.ts",
     "prepare": "husky"
   },

@@ -21,6 +21,31 @@ export const docs = defineDocs({
   },
 });
 
+const faqItem = z.object({
+  question: z.string().min(1),
+  answer: z.string().min(1),
+});
+
+export const compare = defineDocs({
+  dir: 'content/compare',
+  docs: {
+    files: ['**/*.{md,mdx}', '!**/_*.mdx', '!**/_*.md'],
+    schema: pageSchema.extend({
+      date: z
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/)
+        .optional(),
+      faqs: z.array(faqItem).optional(),
+    }),
+    postprocess: {
+      includeProcessedMarkdown: true,
+    },
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
+
 export const changelog = defineCollections({
   type: 'doc',
   dir: 'content/changelog',

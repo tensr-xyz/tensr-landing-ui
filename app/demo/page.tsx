@@ -5,6 +5,11 @@ import { APP_LOGIN, PaperShell, SectionRule } from '@/components/paper/shell';
 
 export const metadata: Metadata = {
   title: { absolute: 'See it on your own data · Tensr' },
+  description:
+    'Book a 30-minute Tensr demo on your own survey file: weighted tables, banner books, significance testing and provenance from SPSS .sav or survey exports.',
+  alternates: {
+    canonical: 'https://www.tensr.xyz/demo',
+  },
 };
 
 export default function DemoPage() {

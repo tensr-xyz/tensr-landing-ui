@@ -4,6 +4,8 @@ description: Test whether two categorical variables are associated.
 category: Categorical
 ---
 
+Chi-square tests whether two categorical variables are associated — whether the pattern of counts could reasonably come from independence. Use it for a simple unweighted association test; use a [banner table](/docs/analyses/banner-table) when you need weighted column percentages and letters for a client book.
+
 ## When to use it
 
 Use this when both variables are categories and you want to know whether the pattern of counts could have come from independence. For example: does passing a quiz depend on teaching method?
@@ -12,7 +14,7 @@ Use this when both variables are categories and you want to know whether the pat
 
 Each row is one case. Expected counts should be at least 5 in most cells. Tensr stores `low_expected_cells`, the number of cells whose expected count is under 5. When that number is high, use [Fisher’s exact test](/docs/analyses/fishers-exact) on a 2×2 table.
 
-## Running it in Tensr
+## How to run it in Tensr
 
 <Steps>
 <Step>Analyze → Descriptive Statistics → Crosstabs. In chat: “Chi-square of method by passed.”</Step>

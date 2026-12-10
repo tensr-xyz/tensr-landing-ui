@@ -4,11 +4,15 @@ description: A price from four acceptability questions, or from buy-at-a-price.
 category: Survey techniques
 ---
 
+Van Westendorp finds an acceptable price range from four price questions; Gabor-Granger estimates purchase likelihood at offered prices. Use them for single-offer pricing reads; use [conjoint](/docs/analyses/conjoint) when price is one attribute among several.
+
 ## When to use it
 
 Use Van Westendorp when each person gave four prices: too cheap, cheap, expensive, and too expensive. The crossings of those curves are the range people accept. Use Gabor-Granger when each person was offered prices and said whether they would buy. A multi-attribute choice is [conjoint](/docs/analyses/conjoint).
 
-## Van Westendorp
+## How to run it in Tensr
+
+### Van Westendorp
 
 <Steps>
 <Step>Analyze → Survey techniques → Van Westendorp. In chat: “Run Van Westendorp on the four price columns.”</Step>
@@ -17,7 +21,7 @@ Use Van Westendorp when each person gave four prices: too cheap, cheap, expensiv
 
 The plot is the share of people who find the price too cheap, cheap, expensive, or too expensive, at each price. The point where “too cheap” crosses “expensive”, and where “too expensive” crosses “cheap”, bound the prices the sample will accept. An indifference price is where “cheap” crosses “expensive”.
 
-## Gabor-Granger
+### Gabor-Granger
 
 <Steps>
 <Step>Analyze → Survey techniques → Gabor-Granger. In chat: “Run Gabor-Granger on price and buy.”</Step>
