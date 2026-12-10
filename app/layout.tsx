@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
+import { CookieBanner } from '@/components/cookie-banner';
 import { SiteChrome } from '@/components/site-chrome';
 import { ThemeProvider } from '@/components/theme-provider';
 import { RootProvider } from 'fumadocs-ui/provider/next';
@@ -95,6 +96,7 @@ export default function RootLayout({
         >
           <RootProvider theme={{ enabled: false, hotKey: false }}>
             <SiteChrome>{children}</SiteChrome>
+            <CookieBanner />
           </RootProvider>
         </ThemeProvider>
         <Analytics />

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { CookieSettingsLink } from '@/components/cookie-settings-link';
 import { MobileMenu } from '@/components/paper/mobile-menu';
 import './paper.css';
 
@@ -141,7 +142,8 @@ export function PaperFooter() {
       </div>
       <div className="flex flex-wrap justify-between gap-4 border-t border-[#14473A] pt-4 text-[14px] leading-4.5 text-[#3D6A5E]">
         <p>© 2026 Tensr</p>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap gap-6">
+          <CookieSettingsLink />
           <Link
             href="https://www.linkedin.com/company/tensr-xyz"
             target="_blank"

@@ -46,20 +46,6 @@ export const compare = defineDocs({
   },
 });
 
-export const legal = defineDocs({
-  dir: 'content/legal',
-  docs: {
-    files: ['**/*.{md,mdx}', '!**/_*.mdx', '!**/_*.md'],
-    schema: pageSchema,
-    postprocess: {
-      includeProcessedMarkdown: true,
-    },
-  },
-  meta: {
-    schema: metaSchema,
-  },
-});
-
 export const changelog = defineCollections({
   type: 'doc',
   dir: 'content/changelog',

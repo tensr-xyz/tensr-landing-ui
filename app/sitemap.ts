@@ -52,18 +52,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       'monthly'
     ),
     entry('/changelog', changelogDate ?? gitLastModified('content/changelog'), 0.7, 'weekly'),
-    entry(
-      '/privacy',
-      gitLastModified('content/legal/privacy.mdx', 'app/privacy/page.tsx'),
-      0.3,
-      'yearly'
-    ),
-    entry(
-      '/terms',
-      gitLastModified('content/legal/terms.mdx', 'app/terms/page.tsx'),
-      0.3,
-      'yearly'
-    ),
+    entry('/privacy', gitLastModified('app/privacy/page.tsx', 'lib/legal.ts'), 0.3, 'yearly'),
+    entry('/terms', gitLastModified('app/terms/page.tsx', 'lib/legal.ts'), 0.3, 'yearly'),
   ];
 
   const comparePages = compareSource
