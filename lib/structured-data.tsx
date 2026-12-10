@@ -54,6 +54,27 @@ export function faqPageJsonLd(faqs: readonly (readonly [string, string])[]) {
   };
 }
 
+/** A free, browser-based tool page: SoftwareApplication priced at 0. */
+export function freeToolJsonLd(tool: { name: string; description: string; path: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    description: tool.description,
+    url: `${siteUrl}${tool.path}`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'GBP',
+      availability: 'https://schema.org/InStock',
+    },
+    publisher: { '@id': `${siteUrl}/#organization` },
+  };
+}
+
 export function JsonLd({ data }: { data: unknown }) {
   return (
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
