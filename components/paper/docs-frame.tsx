@@ -83,9 +83,11 @@ function DocsLink({
 export function DocsFrame({
   tree,
   children,
+  navLabel = 'Docs',
 }: {
   tree: { children: DocsNode[] };
   children: ReactNode;
+  navLabel?: string;
 }) {
   return (
     <div className="paper-site min-h-screen bg-[#F9F4EB] text-[#14473A] mobile:overflow-x-clip">
@@ -100,7 +102,7 @@ export function DocsFrame({
           </div>
         </details>
         <aside className="max-h-72 overflow-auto border-b border-[#14473A33] pb-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:w-64 lg:shrink-0 lg:border-0 lg:pb-0 mobile:hidden">
-          <p className="px-3 pb-2 text-[13px] leading-4 text-[#3D6A5E]">Docs</p>
+          <p className="px-3 pb-2 text-[13px] leading-4 text-[#3D6A5E]">{navLabel}</p>
           <DocsLinks nodes={tree.children} />
         </aside>
         <div className="min-w-0 flex-1">{children}</div>

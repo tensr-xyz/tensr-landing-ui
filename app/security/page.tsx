@@ -10,6 +10,11 @@ const OPENAI_POLICY = 'https://developers.openai.com/api/docs/guides/your-data';
 
 export const metadata: Metadata = {
   title: { absolute: "Your client's data stays your client's · Tensr" },
+  description:
+    'How Tensr protects survey data: AES-256 at rest, HTTPS in transit, AWS US East hosting, no model training on customer data, and private mode that keeps respondent answers away from the AI.',
+  alternates: {
+    canonical: 'https://www.tensr.xyz/security',
+  },
 };
 
 const blocks: { kicker: string; title: string; body: ReactNode }[] = [

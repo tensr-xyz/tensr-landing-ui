@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 export const runtime = 'nodejs';
 
-export const alt = 'Tensr - Statistical Analysis Platform';
+export const alt = 'Tensr — survey analysis for market research';
 export const size = {
   width: 1200,
   height: 630,
@@ -42,7 +42,7 @@ export default async function Image() {
           maxWidth: '80%',
         }}
       >
-        Statistical Analysis Platform
+        Survey analysis for market research
       </div>
     </div>,
     {

@@ -87,14 +87,9 @@ const ctaByPath: Record<string, FooterCta> = {
 };
 
 const legalLinks = [
-  {
-    href: 'https://tensr-1.gitbook.io/tensr/legal-policies/privacy-policy',
-    label: 'Privacy Policy',
-  },
-  {
-    href: 'https://tensr-1.gitbook.io/tensr/legal-policies/terms-of-service',
-    label: 'Terms of Service',
-  },
+  { href: '/privacy', label: 'Privacy Policy' },
+  { href: '/terms', label: 'Terms of Service' },
+  { href: '/compare', label: 'Compare' },
 ];
 
 export const Footer = () => {
@@ -175,8 +170,6 @@ export const Footer = () => {
               <Link
                 key={link.label}
                 href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="transition-colors hover:text-text-primary"
               >
                 {link.label}

@@ -6,7 +6,11 @@ import { changelogSlug, getChangelogEntries } from '@/lib/source';
 
 export const metadata: Metadata = {
   title: { absolute: 'Changelog · Tensr' },
-  description: 'What changed in Tensr, newest first.',
+  description:
+    'Tensr product changelog: features, fixes and improvements for survey analysis, weighted tables, significance testing and exports. Newest first.',
+  alternates: {
+    canonical: 'https://www.tensr.xyz/changelog',
+  },
 };
 
 function formatDate(date: string) {

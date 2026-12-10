@@ -1,4 +1,4 @@
-import { changelog, docs } from 'collections/server';
+import { changelog, compare, docs, legal } from 'collections/server';
 import { createGetUrl, llms, loader } from 'fumadocs-core/source';
 
 export const source = loader({
@@ -6,7 +6,23 @@ export const source = loader({
   source: docs.toFumadocsSource(),
 });
 
+export const compareSource = loader({
+  baseUrl: '/compare',
+  source: compare.toFumadocsSource(),
+});
+
+export const legalSource = loader({
+  baseUrl: '/',
+  source: legal.toFumadocsSource(),
+});
+
 export const docsLlms = llms(source, {
+  renderPage: async page => `# ${page.data.title} (${page.url})
+
+${await page.data.getText('processed')}`,
+});
+
+export const compareLlms = llms(compareSource, {
   renderPage: async page => `# ${page.data.title} (${page.url})
 
 ${await page.data.getText('processed')}`,

@@ -14,6 +14,16 @@ const nextConfig: NextConfig = {
         destination: '/docs/analyses/banner-table',
         permanent: true,
       },
+      {
+        source: '/features',
+        destination: '/product',
+        permanent: true,
+      },
+      {
+        source: '/enterprise',
+        destination: '/product',
+        permanent: true,
+      },
     ];
   },
   // PostHog reverse proxy — same /ingest paths as tensr-platform-web, so ad blockers
@@ -25,6 +35,10 @@ const nextConfig: NextConfig = {
       {
         source: '/docs/:slug*.md',
         destination: '/llms.mdx/docs/:slug*/content.md',
+      },
+      {
+        source: '/compare/:slug*.md',
+        destination: '/llms.mdx/compare/:slug*/content.md',
       },
       {
         source: '/ingest/static/:path*',

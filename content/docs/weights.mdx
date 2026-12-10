@@ -3,6 +3,10 @@ title: Weights
 description: Raking (also called rim weighting) creates a new dataset version. SPSS Weight Cases mutates the open file; this does not.
 ---
 
+Raking (rim weighting) adjusts respondent weights so sample margins match known targets, without overwriting the file you uploaded. Use it before banner tables when the sample needs to match population or client targets.
+
+## How to run it in Tensr
+
 Data → Data preparation → Rake Weights. Submit is **Create raked version**. Raking is also called rim weighting.
 
 Raking creates a new dataset version. It does not overwrite the open file (SPSS Weight Cases mutates the open file; this does not).
@@ -38,9 +42,3 @@ The weight picker on Custom Tables:
 - **Unweighted (original file)**
 - **This file's weight** when the open version is a raked version
 - **Raked weight (`id…`)** for other raked siblings
-
-**Set weight** chooses an active weight column, or **No active weight**.
-
-Crosstabs, means, t-tests, chi-square, and regression use the active weight. Other analyses refuse while a weight is active.
-
-Cells show `n` (unweighted), `wn` (weighted), and `ESS` (Kish effective sample size). Nested banners use that same weight — the nest itself is on [Banner table](/docs/analyses/banner-table).
