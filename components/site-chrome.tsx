@@ -9,6 +9,10 @@ const bareChrome = (pathname: string) =>
   pathname.startsWith('/docs/') ||
   pathname === '/compare' ||
   pathname.startsWith('/compare/') ||
+  pathname === '/alternatives' ||
+  pathname.startsWith('/alternatives/') ||
+  pathname === '/tools' ||
+  pathname.startsWith('/tools/') ||
   pathname === '/privacy' ||
   pathname === '/terms' ||
   pathname === '/' ||
